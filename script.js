@@ -384,6 +384,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupCommandMenu();
   setupAskResume();
   setupPointerEffects();
+  setupOperatorCard();
   setupContactForm();
 
   const year = $("#current-year");
@@ -1439,6 +1440,39 @@ function setupPointerEffects() {
       raf = 0;
       button.style.transform = "";
     });
+  });
+}
+
+/* =========================================================
+   Operator card: tilts up to ±4deg with the pointer over the hero
+   ========================================================= */
+function setupOperatorCard() {
+  const hero = $("#top");
+  const card = $("#operator-card");
+  if (!hero || !card || !finePointer.matches || reducedMotion()) return;
+
+  const MAX = 4;
+  let raf = 0;
+  let x = 0;
+  let y = 0;
+
+  hero.addEventListener("pointermove", (event) => {
+    const bounds = hero.getBoundingClientRect();
+    x = Math.max(-1, Math.min(1, ((event.clientX - bounds.left) / bounds.width) * 2 - 1));
+    y = Math.max(-1, Math.min(1, ((event.clientY - bounds.top) / bounds.height) * 2 - 1));
+    if (raf) return;
+    raf = requestAnimationFrame(() => {
+      raf = 0;
+      card.style.setProperty("--tilt-x", `${(-y * MAX).toFixed(2)}deg`);
+      card.style.setProperty("--tilt-y", `${(x * MAX).toFixed(2)}deg`);
+    });
+  }, { passive: true });
+
+  hero.addEventListener("pointerleave", () => {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    card.style.setProperty("--tilt-x", "0deg");
+    card.style.setProperty("--tilt-y", "0deg");
   });
 }
 

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="style.css?v=20261210-final-resume">
+  <link rel="stylesheet" href="style.css?v=20261210-profile-photo">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -53,7 +53,13 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="mono-label hero-kicker">Forward Deployed Engineer · AI Systems · USA</p>
+          <div class="hero-id">
+            <picture class="hero-avatar">
+              <source srcset="images/profile.webp" type="image/webp">
+              <img src="images/profile1.png" alt="Shahista Tamkeen" width="72" height="72" loading="eager" fetchpriority="high" decoding="async">
+            </picture>
+            <p class="mono-label hero-kicker">Forward Deployed Engineer · AI Systems · USA</p>
+          </div>
           <h1 class="hero-title" id="hero-title">I take AI from the first client call <span class="iris">to production.</span></h1>
           <p class="hero-lede">3 years building 0-to-1 agentic systems, RAG and enterprise integrations for financial services: scoping with clients, shipping on Azure and AWS, and staying through adoption.</p>
           <div class="hero-actions">
@@ -67,12 +73,26 @@
           </ul>
         </div>
 
+        <div class="hero-visual" id="hero-visual">
+          <span class="operator-ring" aria-hidden="true"></span>
+          <figure class="operator-card" id="operator-card">
+            <picture>
+              <source srcset="images/profile.webp" type="image/webp">
+              <img src="images/profile1.png" alt="Shahista Tamkeen" width="140" height="175" loading="eager" fetchpriority="high" decoding="async">
+            </picture>
+            <figcaption class="operator-strip">Shahista Tamkeen · <span class="iris">FDE</span></figcaption>
+          </figure>
+
         <figure class="console" id="agent-console" aria-label="Agent trace log">
           <div class="console-bar">
             <span class="console-dots" aria-hidden="true"><i></i><i></i><i></i></span>
             <span class="console-name">agent-trace.log</span>
             <span class="live-badge"><span class="live-dot" aria-hidden="true"></span>live</span>
           </div>
+          <dl class="console-meta">
+            <div><dt>operator</dt><dd>Shahista Tamkeen</dd></div>
+            <div><dt>role</dt><dd>Forward Deployed Engineer</dd></div>
+          </dl>
           <ol class="console-body">
             <li class="tl tl-cmd">› discovery.scope('aml-platform')</li>
             <li class="tl tl-ok">✓ requirements → architecture → UAT</li>
@@ -85,6 +105,7 @@
             <li class="tl-cursor" aria-hidden="true"><span class="cursor"></span></li>
           </ol>
         </figure>
+        </div>
       </div>
     </section>
 
@@ -448,6 +469,10 @@
     <!-- 9. Contact -->
     <section class="section contact-section" id="contact" aria-labelledby="contact-title">
       <div class="container contact-inner">
+        <picture class="contact-photo reveal">
+          <source srcset="images/profile.webp" type="image/webp">
+          <img src="images/profile1.png" alt="Shahista Tamkeen" width="88" height="88" loading="lazy" decoding="async">
+        </picture>
         <p class="section-label is-centered reveal">06 · Contact</p>
         <h2 class="contact-title reveal" id="contact-title">Got something to <span class="iris">deploy?</span></h2>
         <a class="contact-email reveal" href="mailto:shahistatamkeen786@gmail.com">shahistatamkeen786@gmail.com</a>
@@ -583,6 +608,6 @@
   <p class="toast" id="toast" role="status" aria-live="polite"></p>
 
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-  <script src="script.js?v=20261210-final-resume"></script>
+  <script src="script.js?v=20261210-profile-photo"></script>
 </body>
 </html>
