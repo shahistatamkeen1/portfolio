@@ -25,6 +25,14 @@ const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2
 
 /* ---------- Project case studies (unchanged content) ---------- */
 const projectCaseStudies = {
+  alpharesearch: {
+    problem: "A SEBI-registered Research Analyst needed a compliant platform for onboarding clients, collecting fees and publishing research, running on low-cost shared hosting with no Docker, Redis or Node on the server.",
+    contribution: "Deployed and operated the Laravel 12 app on Hostinger (PHP 8.3, MySQL, SSH, a public-only web root so .env and KYC uploads stay private, single cron entry, HTTPS), set up the GitHub Actions test-then-deploy pipeline, debugged and tested the client and admin flows, and contributed frontend and backend fixes.",
+    outcome: "A live production site the analyst uses to onboard clients, publish research and handle complaints.",
+    pipeline: ["Code", "Test in CI", "Deploy to Hostinger", "Debug + UAT", "Live"],
+    accent: "#FF7A59",
+    accentRgb: "255, 122, 89"
+  },
   "digital-twin": {
     problem: "Career, finance, and health decisions are usually handled by disconnected tools with no shared memory or coordinated reasoning.",
     contribution: "Designed a multi-agent architecture with LangGraph orchestration, persistent memory, RAG, FastAPI services, and approval-aware workflows.",
@@ -125,6 +133,17 @@ const projectCaseStudies = {
 
 /* Titles, screenshots and every existing link for each project. */
 const projectMeta = {
+  alpharesearch: {
+    title: "Dinesh Alpha Research",
+    label: "Client deployment · Live",
+    coral: true,
+    image: "images/alpharesearch.webp",
+    alt: "Dinesh Alpha Research website",
+    links: [
+      { type: "live", label: "Live site", href: "https://dineshalpharesearch.in" },
+      { type: "github", href: "https://github.com/laxmivikasbogoju/alpharesearch" }
+    ]
+  },
   "digital-twin": {
     title: "Digital Twin Platform",
     label: "Multi-agent AI",
@@ -359,6 +378,12 @@ const askAnswers = [
     keywords: ["contact", "hire", "email", "reach", "available", "phone", "call"],
     answer: `Email ${EMAIL} or call +1 (815) 416-9848.`,
     source: "Contact"
+  },
+  {
+    id: "client-deployment",
+    keywords: ["client work", "client project", "client deployment", "client site", "deploy", "hosting", "hostinger", "laravel", "php", "alpha research", "sebi", "go-live", "go live", "production site", "shared hosting", "freelance"],
+    answer: "Dinesh Alpha Research, a compliance-first platform for a SEBI-registered Research Analyst, built with Laxmi Vikas Bogoju. I took the Laravel 12 app from code to a live production site: I deployed it to Hostinger (PHP 8.3, MySQL, SSH, secure folder layout, cron and HTTPS), set up the GitHub Actions pipeline that runs the tests before each deploy, debugged and tested the client and admin flows before go-live, and contributed frontend (Blade, Tailwind, Alpine.js) and backend (Laravel) fixes. It's live at dineshalpharesearch.in.",
+    source: "Selected work · Dinesh Alpha Research"
   }
 ];
 
@@ -1066,7 +1091,10 @@ function openCaseStudy(id, trigger) {
   const modal = $("#project-case-study-modal");
   if (!study || !meta || !modal) return;
 
-  $("#case-study-label").textContent = `Engineering case study · ${meta.label}`;
+  const label = $("#case-study-label");
+  label.textContent = `Engineering case study · ${meta.label}`;
+  label.classList.toggle("is-coral", Boolean(meta.coral));
+  label.classList.toggle("is-iris", !meta.coral);
   $("#case-study-title").textContent = meta.title;
   $("#case-study-problem").textContent = study.problem;
   $("#case-study-contribution").textContent = study.contribution;
@@ -1075,6 +1103,7 @@ function openCaseStudy(id, trigger) {
   const image = $("#case-study-image");
   const media = image?.parentElement;
   if (image && meta.image) {
+    image.onerror = () => { media.hidden = true; };
     image.src = meta.image;
     image.alt = meta.alt || meta.title;
     media.hidden = false;
