@@ -1,134 +1,29 @@
-const linkedinPosts = [
-  {
-    url: "https://www.linkedin.com/in/shahista-tamkeen/recent-activity/all/",
-    title: "A little girl with big dreams completed her Master’s degree",
-    date: "May 2026",
-    category: "Milestone · Women in Tech",
-    preview: "I shared the journey from India to earning my Master of Science in Computer Science—and becoming the first girl child in my bloodline to reach this milestone.",
-    thumbnail: "images/graduation.jpeg",
-    theme: "graduation",
-    featured: true
-  },
-  {
-    url: "https://www.linkedin.com/in/shahista-tamkeen/recent-activity/all/",
-    title: "Built an AI-powered 3D Point Cloud QA System",
-    date: "Spring 2026",
-    category: "Computer Vision · Construction AI",
-    preview: "An interactive platform using React, Three.js, FastAPI, Open3D, and Python for ICP alignment, deviation heatmaps, measurements, quality scoring, and automated reports.",
-    thumbnail: "images/pointcloud.png",
-    theme: "vision"
-  },
-  {
-    url: "https://www.linkedin.com/in/shahista-tamkeen/recent-activity/all/",
-    title: "Designing a Digital Twin Multi-Agent AI Platform",
-    date: "Project highlight",
-    category: "Agentic AI · Enterprise RAG",
-    preview: "A LangGraph and LangChain platform combining Azure OpenAI, FastAPI, PostgreSQL, React, Docker, persistent memory, and coordinated agent workflows.",
-    thumbnail: "images/digital-twin.png",
-    theme: "automation"
-  },
-  {
-    url: "https://www.linkedin.com/in/shahista-tamkeen/recent-activity/all/",
-    title: "Published AI for Brain Age Prediction Using Deep Learning",
-    date: "Research highlight",
-    category: "Medical AI · Deep Learning",
-    preview: "A published CNN research workflow for biological brain-age estimation from MRI data, covering preprocessing, augmentation, feature learning, training, and evaluation.",
-    thumbnail: "images/brain-age.jpg",
-    theme: "healthcare"
-  },
-  {
-    url: "https://www.linkedin.com/in/shahista-tamkeen/recent-activity/all/",
-    title: "Turning financial data into customer risk and loan insight",
-    date: "Project highlight",
-    category: "Financial ML · Decision Intelligence",
-    preview: "An interpretable customer-risk and loan-prediction workflow using Python, Scikit-learn, SQL, Streamlit, and Power BI for structured lending decisions.",
-    thumbnail: "images/Banking.png",
-    theme: "google"
-  }
-];
+"use strict";
 
-const skillCapabilities = {
-  ai: {
-    number: "01 / 06",
-    kicker: "Languages, APIs & databases",
-    icon: "fa-code",
-    title: "Languages, APIs & Databases",
-    description: "Languages, API technologies, and databases listed in the résumé.",
-    skills: ["Python", "SQL", "FastAPI", "REST APIs", "PostgreSQL", "Aurora PostgreSQL"],
-    projects: [
-      { label: "Digital Twin Platform", url: "https://github.com/shahistatamkeen1/my_digital_twin" },
-      { label: "3D Point Cloud QA", url: "https://github.com/shahistatamkeen1/3D_Point_Cloud_QA_System" }
-    ],
-    signal: "Production AI services backed by reliable data systems"
-  },
-  genai: {
-    number: "02 / 06",
-    kicker: "Generative AI & LLMs",
-    icon: "fa-wand-magic-sparkles",
-    title: "Agentic AI & LLM Systems",
-    description: "Generative AI and LLM technologies listed in the résumé.",
-    skills: ["LangGraph", "LangChain", "AutoGen", "AWS Bedrock", "Azure OpenAI", "GCP Vertex AI", "Hugging Face Transformers", "PEFT/LoRA", "vLLM"],
-    projects: [
-      { label: "Digital Twin AI", url: "https://github.com/shahistatamkeen1/my_digital_twin" },
-      { label: "Enterprise agent systems", url: "#experience" }
-    ],
-    signal: "LLM-powered workflows and scalable model inference"
-  },
-  backend: {
-    number: "03 / 06",
-    kicker: "RAG & search",
-    icon: "fa-magnifying-glass-chart",
-    title: "RAG & Search",
-    description: "Retrieval, vector search, hybrid search, and graph technologies listed in the résumé.",
-    skills: ["RAG", "GraphRAG", "pgvector", "OpenSearch", "ChromaDB", "BM25", "Hybrid Search", "Neo4j"],
-    projects: [
-      { label: "Digital Twin RAG", url: "https://github.com/shahistatamkeen1/my_digital_twin" },
-      { label: "Hybrid & GraphRAG at work", url: "#experience" }
-    ],
-    signal: "Grounded retrieval across vector, keyword, and graph search"
-  },
-  cloud: {
-    number: "04 / 06",
-    kicker: "Machine learning",
-    icon: "fa-brain",
-    title: "Machine Learning",
-    description: "Machine learning frameworks, modeling libraries, optimization, and explainability tools listed in the résumé.",
-    skills: ["PyTorch", "TensorFlow", "Scikit-learn", "XGBoost", "LightGBM", "SciPy", "Optuna", "SHAP"],
-    projects: [
-      { label: "Brain Age Research", url: "https://github.com/shahistatamkeen1/AI_for_Brain_Age" },
-      { label: "Customer Risk", url: "https://github.com/shahistatamkeen1/Banking-Customer-Risk-Loan-Analysis" },
-      { label: "3D Quality Assessment", url: "https://github.com/shahistatamkeen1/3D_Point_Cloud_QA_System" }
-    ],
-    signal: "Optimized and explainable production machine learning"
-  },
-  data: {
-    number: "05 / 06",
-    kicker: "Data & streaming",
-    icon: "fa-database",
-    title: "Data & Streaming",
-    description: "Distributed processing, data analysis, workflow orchestration, streaming, and caching technologies listed in the résumé.",
-    skills: ["PySpark", "Pandas", "Apache Kafka", "Apache Airflow", "Redis"],
-    projects: [
-      { label: "Banking Analytics", url: "https://banking-customer-risk-loan-analysis-dashboard.streamlit.app/" },
-      { label: "5 TB daily market pipeline", url: "#experience" }
-    ],
-    signal: "Scalable data processing and real-time streaming"
-  },
-  product: {
-    number: "06 / 06",
-    kicker: "Multi-cloud operations",
-    icon: "fa-cloud",
-    title: "Cloud & MLOps",
-    description: "Cloud platforms, managed ML services, data services, containers, experiment tracking, and delivery tools listed in the résumé.",
-    skills: ["AWS", "Azure", "GCP", "SageMaker", "Azure ML", "AWS Glue", "AWS Lambda", "Docker", "Kubernetes", "MLflow", "Git", "CI/CD"],
-    projects: [
-      { label: "Production systems", url: "#experience" },
-      { label: "3D QA deployment", url: "https://3-d-point-cloud-qa-system.vercel.app/" }
-    ],
-    signal: "Portable, observable AI delivery across three clouds"
-  }
+/* =========================================================
+   Field Console: Shahista Tamkeen
+   Plain JS, no build step.
+   ========================================================= */
+
+const RESUME_PDF = "Shahista_Tamkeen_Resume.pdf";
+const EMAIL = "shahistatamkeen786@gmail.com";
+const PROFILE_LINKS = {
+  github: "https://github.com/shahistatamkeen1",
+  linkedin: "https://www.linkedin.com/in/shahista-t03/"
 };
 
+const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+const reducedMotion = () => motionQuery.matches;
+
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const pad2 = (n) => String(n).padStart(2, "0");
+const clamp01 = (n) => Math.min(1, Math.max(0, n));
+const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
+const easeInOutCubic = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+/* ---------- Project case studies (unchanged content) ---------- */
 const projectCaseStudies = {
   "digital-twin": {
     problem: "Career, finance, and health decisions are usually handled by disconnected tools with no shared memory or coordinated reasoning.",
@@ -228,666 +123,1331 @@ const projectCaseStudies = {
   }
 };
 
-function smoothScrollTo(targetY, reducedMotion, onComplete) {
+/* Titles, screenshots and every existing link for each project. */
+const projectMeta = {
+  "digital-twin": {
+    title: "Digital Twin Platform",
+    label: "Multi-agent AI",
+    image: "images/digital-twin.png",
+    alt: "Digital Twin multi-agent AI platform interface",
+    links: [{ type: "github", href: "https://github.com/shahistatamkeen1/my_digital_twin" }]
+  },
+  "point-cloud": {
+    title: "3D Point Cloud QA",
+    label: "Computer vision",
+    image: "images/pointcloud.png",
+    alt: "3D point cloud QA system with a deviation heatmap",
+    links: [
+      { type: "live", label: "Live demo", href: "https://3-d-point-cloud-qa-system.vercel.app/" },
+      { type: "github", href: "https://github.com/shahistatamkeen1/3D_Point_Cloud_QA_System" }
+    ]
+  },
+  "cloud-monitor": {
+    title: "AI Cloud Monitoring & Security",
+    label: "Azure · OpenAI",
+    image: "images/AICLoud.png",
+    alt: "AI-powered cloud monitoring and security platform",
+    links: [{ type: "github", href: "https://github.com/shahistatamkeen1/AI_powered_cloud_monitoring_and_security_platform" }]
+  },
+  "banking-risk": {
+    title: "Customer Risk & Loan Prediction",
+    label: "Financial ML",
+    image: "images/Banking.png",
+    alt: "Banking customer risk and loan analysis dashboard",
+    links: [
+      { type: "github", href: "https://github.com/shahistatamkeen1/Banking-Customer-Risk-Loan-Analysis" },
+      { type: "live", href: "https://loan-risk-dashboard.streamlit.app" }
+    ]
+  },
+  readmission: {
+    title: "Patient Readmission Dashboard",
+    label: "Healthcare ML",
+    image: "images/patient.png",
+    alt: "Patient readmission dashboard",
+    links: [
+      { type: "github", href: "https://github.com/shahistatamkeen1/patient-readmission-dashboard" },
+      { type: "live", href: "https://patient-readmission-dashboard.streamlit.app/" }
+    ]
+  },
+  "brain-age": {
+    title: "Brain Age Prediction",
+    label: "Published research",
+    image: "images/brain-age.jpg",
+    alt: "Brain age prediction using deep learning",
+    links: [
+      { type: "pdf", label: "Report", file: "projects/brain-age-report.pdf" },
+      { type: "pdf", label: "Presentation", file: "projects/brain-age-presentation.pdf" },
+      { type: "pdf", label: "Research Paper", file: "projects/Published research paper.pdf" },
+      { type: "github", href: "https://github.com/shahistatamkeen1/AI_for_Brain_Age" }
+    ]
+  },
+  "job-tracker": {
+    title: "Job Tracker",
+    label: "AI Product",
+    image: "images/careepulse.png",
+    alt: "Job Tracker application",
+    links: [{ type: "github", href: "https://github.com/shahistatamkeen1/Job_Tracker" }]
+  },
+  rfi: {
+    title: "Construction RFI App",
+    label: "Power Platform",
+    image: "images/RFI.png",
+    alt: "Construction RFI management app",
+    links: [{ type: "video", label: "Demo Video", file: "videos/rfi-demo.mp4" }]
+  },
+  nlp: {
+    title: "Natural Language Processing System",
+    label: "NLP",
+    image: "images/nlp.jpg",
+    alt: "Natural language processing system",
+    links: [
+      { type: "pdf", label: "Report", file: "projects/nlp-report.pdf" },
+      { type: "pdf", label: "Presentation", file: "projects/nlp-presentation.pdf" }
+    ]
+  },
+  pneumonia: {
+    title: "Pneumonia Detection Using CNN",
+    label: "Medical vision",
+    image: "images/pneumonia.jpg",
+    alt: "Pneumonia detection using a CNN",
+    links: [
+      { type: "pdf", label: "Report", file: "projects/pneumonia-report.pdf" },
+      { type: "pdf", label: "Presentation", file: "projects/pneumonia-presentation.pdf" }
+    ]
+  },
+  ecommerce: {
+    title: "E-Commerce: MOH BY AMIKSHA",
+    label: "Full stack",
+    image: "images/E-commerce.png",
+    alt: "MOH BY AMIKSHA e-commerce website",
+    links: [{ type: "github", href: "https://github.com/shahistatamkeen1/MOH-by-Amiksha" }]
+  },
+  portfolio: {
+    title: "Personal Portfolio Website",
+    label: "Product design",
+    image: "images/portfolio.png",
+    alt: "Personal portfolio website",
+    links: [
+      { type: "github", href: "https://github.com/shahistatamkeen1/portfolio" },
+      { type: "live", href: "https://shahistatamkeen1.github.io/portfolio/" }
+    ]
+  }
+};
+
+/* ---------- Stack categories ---------- */
+const stackCategories = [
+  {
+    title: "Agentic AI",
+    description: "Agents that reason, call tools and hand off to humans, built for regulated workflows.",
+    used: "McKinsey AML agents · Digital Twin platform",
+    tags: ["LLMs", "Azure OpenAI", "OpenAI Agents SDK", "Responses API", "Microsoft Foundry", "Amazon Bedrock", "LangChain", "LangGraph", "MCP", "FastMCP", "Tool calling", "Structured outputs", "Prompt engineering", "Human-in-the-loop"]
+  },
+  {
+    title: "Forward deployed",
+    description: "Sitting with the client, scoping the real problem and shipping a 0-to-1 system that sticks.",
+    used: "McKinsey financial-crime and lending platforms",
+    tags: ["0-to-1 production systems", "Customer-facing engineering", "Technical discovery", "Solution architecture", "Rapid prototyping", "POC-to-production delivery", "Enterprise integration", "Technical scoping", "User acceptance testing (UAT)", "Production troubleshooting"]
+  },
+  {
+    title: "RAG & data",
+    description: "Grounded retrieval over policies, procedures and financial documents.",
+    used: "AML hybrid retrieval · Hexaware banking RAG",
+    tags: ["RAG", "Azure AI Search", "FAISS", "Sentence Transformers", "Vector embeddings", "Hybrid search", "Semantic reranking", "Document processing", "Snowflake", "PostgreSQL", "Redis", "Apache Kafka", "Data pipelines"]
+  },
+  {
+    title: "Machine learning",
+    description: "Fraud, verification and classification models running in payment operations.",
+    used: "Hexaware fraud detection · beneficiary verification",
+    tags: ["Scikit-learn", "XGBoost", "Random Forest", "Isolation Forest", "Logistic Regression", "PyTorch", "BERT", "Hugging Face Transformers", "NLP", "spaCy", "NLTK", "TF-IDF", "RapidFuzz", "SMOTE", "Feature engineering", "Predictive modeling"]
+  },
+  {
+    title: "Languages & full stack",
+    description: "Typed APIs and React front ends that put AI in front of real users.",
+    used: "Commercial lending apps · 3D Point Cloud QA",
+    tags: ["Python", "TypeScript", "JavaScript", "SQL", "Pandas", "NumPy", "Pydantic", "React", "Next.js", "FastAPI", "Flask", "REST APIs", "OpenAPI", "Microservices", "Webhooks", "Event-driven architecture", "Reusable API components", "Enterprise application integration"]
+  },
+  {
+    title: "Cloud & DevOps",
+    description: "Infrastructure as code and pipelines across Azure and AWS.",
+    used: "Production deploys on AKS, EKS and SageMaker",
+    tags: ["Microsoft Azure", "AWS", "AKS", "Amazon SageMaker", "Amazon S3", "AWS Lambda", "Docker", "Kubernetes", "Terraform", "Azure DevOps", "GitHub Actions", "Jenkins", "Git", "CI/CD"]
+  },
+  {
+    title: "Evals & MLOps",
+    description: "Measuring LLMs and models before and after they ship.",
+    used: "Eval pipelines with 95% grounded accuracy",
+    tags: ["LangSmith", "Ragas", "Promptfoo", "MLflow", "OpenTelemetry", "Amazon CloudWatch", "LLM evaluation", "Model versioning", "Pytest", "Playwright", "Postman"]
+  },
+  {
+    title: "Security",
+    description: "Identity, access and guardrails that banks sign off on.",
+    used: "Legacy banking integrations via MCP",
+    tags: ["Microsoft Entra ID", "OAuth 2.0", "RBAC", "AI guardrails", "AWS IAM", "Audit logging"]
+  }
+];
+
+/* ---------- Ask my résumé: pre-written answers, résumé facts only ---------- */
+const askAnswers = [
+  {
+    id: "mcp",
+    keywords: ["mcp", "fastmcp", "model context protocol", "legacy", "integrat", "oauth", "rbac", "audit", "snowflake", "lineage"],
+    answer: "Yes. At McKinsey & Company I integrated legacy banking systems through MCP, FastMCP, REST APIs, PostgreSQL and Snowflake, enforcing Pydantic validation, OAuth2, RBAC, data lineage and regulatory audit logging.",
+    source: "McKinsey & Company · bullet 4"
+  },
+  {
+    id: "results",
+    keywords: ["result", "impact", "deliver", "achiev", "outcome", "metric", "number", "accomplish"],
+    answer: "At McKinsey & Company: agentic AML workflows that cut investigation time 35%, commercial-lending apps that cut credit assessment time 40%, and LLM eval pipelines reaching 95% grounded response accuracy. At Hexaware Technologies: fraud models for a platform that reported 81% prevention of related fraud, beneficiary verification on a platform that reported 5 billion checks, and BERT classification behind a reported 27% productivity gain.",
+    source: "McKinsey & Company · bullets 2, 3, 5 · Hexaware Technologies · bullets 2, 3, 4"
+  },
+  {
+    id: "cloud",
+    keywords: ["cloud", "azure", "aws", "amazon", "microsoft", "aks", "eks", "kubernetes", "terraform", "infrastructure", "devops", "sagemaker", "agentcore"],
+    answer: "Azure and AWS. At McKinsey & Company I deployed production services with Bedrock AgentCore, AKS, EKS, Docker, Terraform and GitHub Actions. At Hexaware Technologies I shipped on AWS SageMaker, S3 and Lambda. Full list: Microsoft Azure, AWS, AKS, Amazon SageMaker, Amazon S3, AWS Lambda, Docker, Kubernetes, Terraform, Azure DevOps, GitHub Actions, Jenkins, Git and CI/CD.",
+    source: "McKinsey & Company · bullet 6 · Hexaware Technologies · bullet 6 · Skills · Cloud & DevOps"
+  },
+  {
+    id: "fraud",
+    keywords: ["fraud", "xgboost", "isolation forest", "smote", "verification", "beneficiary", "rapidfuzz", "payment", "hexaware"],
+    answer: "At Hexaware Technologies (Nov 2021 – Jul 2024) I trained fraud detection models with Scikit-learn, XGBoost, Random Forest, Isolation Forest and SMOTE for a payment verification platform that reported 81% prevention of related fraud. I also built beneficiary verification with NLTK, RapidFuzz and TF-IDF on a platform that reported 5 billion checks, and integrated real-time fraud scoring with FastAPI, SageMaker, S3 and Lambda.",
+    source: "Hexaware Technologies · bullets 2, 3, 6"
+  },
+  {
+    id: "education",
+    keywords: ["education", "degree", "university", "master", "school", "study", "studied", "elmhurst", "college", "m.s"],
+    answer: "Master of Science in Computer Science from Elmhurst University, Elmhurst, IL, USA, May 2026. I also published \"AI for Brain Age Prediction Using Deep Learning\" (CNN on MRI neuroimaging) in IJER.",
+    source: "Education · Publication"
+  },
+  {
+    id: "rag",
+    keywords: ["rag", "retrieval", "search", "faiss", "vector", "embedding", "knowledge"],
+    answer: "At McKinsey & Company, Azure AI Search hybrid retrieval behind agentic AML workflows that cut investigation time 35%. At Hexaware Technologies, RAG pipelines with Amazon Bedrock, LangChain, FAISS and Sentence Transformers for banking-procedure retrieval and source-backed investigation summaries.",
+    source: "McKinsey & Company · bullet 2 · Hexaware Technologies · bullet 5"
+  },
+  {
+    id: "evals",
+    keywords: ["eval", "langsmith", "promptfoo", "ragas", "grounded", "hallucinat", "quality", "test", "playwright"],
+    answer: "At McKinsey & Company I established LLM evaluation pipelines with LangSmith, Promptfoo, Pytest and Playwright, reaching 95% grounded response accuracy through structured outputs, regression testing, latency benchmarks and human-in-the-loop validation.",
+    source: "McKinsey & Company · bullet 5"
+  },
+  {
+    id: "agents",
+    keywords: ["agent", "agentic", "langgraph", "aml", "anti-money", "financial crime", "foundry"],
+    answer: "At McKinsey & Company I engineered agentic AML workflows with Python, LangGraph, LangChain, Azure OpenAI and Azure AI Foundry, cutting investigation time 35% through Azure AI Search hybrid retrieval.",
+    source: "McKinsey & Company · bullet 2"
+  },
+  {
+    id: "lending",
+    keywords: ["lending", "credit", "claude", "bedrock", "anthropic", "fastapi", "react", "typescript", "loan", "textract"],
+    answer: "At McKinsey & Company I developed commercial-lending applications with FastAPI, React, TypeScript, Amazon Textract and Claude through Amazon Bedrock, cutting credit assessment time 40% through automated financial analysis.",
+    source: "McKinsey & Company · bullet 3"
+  },
+  {
+    id: "experience",
+    keywords: ["experience", "years", "role", "job", "work history", "mckinsey", "employ", "current", "forward deployed", "fde"],
+    answer: "3 years in AI engineering, customer-facing solution development and enterprise integration in financial services. Forward Deployed Engineer at McKinsey & Company, USA (Jan 2026 – Present). AI Engineer at Hexaware Technologies, India (Nov 2021 – Jul 2024).",
+    source: "Professional summary · Professional experience"
+  },
+  {
+    id: "certs",
+    keywords: ["certif", "az-900", "az900", "credential", "ibm", "claude 101"],
+    answer: "Microsoft Certified: Azure Fundamentals (AZ-900), AI & Data Science Certification from IBM, and Claude 101 from Anthropic.",
+    source: "Certifications"
+  },
+  {
+    id: "contact",
+    keywords: ["contact", "hire", "email", "reach", "available", "phone", "call"],
+    answer: `Email ${EMAIL} or call +1 (815) 416-9848.`,
+    source: "Contact"
+  }
+];
+
+const askFallback = {
+  answer: `I don't have a pre-written answer for that. Email me at ${EMAIL} and I'll reply directly.`,
+  source: "no match · contact"
+};
+
+/* =========================================================
+   Boot
+   ========================================================= */
+document.addEventListener("DOMContentLoaded", () => {
+  setupHeader();
+  setupAnchorLinks();
+  setupReveal();
+  setupDialogClicks();
+  setupMediaTriggers();
+  setupConsole();
+  setupCounters();
+  setupMethodTrack();
+  setupStack();
+  setupCertificates();
+  setupCommandMenu();
+  setupAskResume();
+  setupPointerEffects();
+  setupContactForm();
+
+  const year = $("#current-year");
+  if (year) year.textContent = String(new Date().getFullYear());
+});
+
+/* =========================================================
+   Dialog manager: stacking, Esc, focus trap, focus return
+   ========================================================= */
+const Dialogs = (() => {
+  const stack = [];
+  const timers = new WeakMap();
+  const focusable = 'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), iframe, video[controls], [tabindex]:not([tabindex="-1"])';
+
+  const panelOf = (overlay) => overlay.querySelector("[data-dialog-panel]") || overlay;
+
+  function open(overlay, { trigger = document.activeElement, focus, onClose } = {}) {
+    if (!overlay || stack.some((entry) => entry.overlay === overlay)) return;
+    clearTimeout(timers.get(overlay));
+    overlay.hidden = false;
+    stack.push({ overlay, trigger, onClose });
+    document.body.classList.add("is-locked");
+    requestAnimationFrame(() => requestAnimationFrame(() => overlay.classList.add("is-open")));
+
+    const target = typeof focus === "string" ? overlay.querySelector(focus) : focus;
+    (target || overlay.querySelector(".dialog-close") || panelOf(overlay)).focus({ preventScroll: true });
+  }
+
+  function close(overlay, { returnFocus = true } = {}) {
+    const index = stack.findIndex((entry) => entry.overlay === overlay);
+    if (index === -1) return;
+    const [entry] = stack.splice(index, 1);
+    overlay.classList.remove("is-open");
+    entry.onClose?.();
+
+    const finish = () => { overlay.hidden = true; };
+    if (reducedMotion()) finish();
+    else timers.set(overlay, setTimeout(finish, 240));
+
+    if (!stack.length) document.body.classList.remove("is-locked");
+
+    const trigger = entry.trigger;
+    if (returnFocus && trigger && trigger !== document.body && trigger.isConnected && !trigger.closest("[hidden]")) {
+      trigger.focus({ preventScroll: true });
+    }
+  }
+
+  const isOpen = (overlay) => stack.some((entry) => entry.overlay === overlay);
+  const top = () => stack[stack.length - 1]?.overlay || null;
+  const count = () => stack.length;
+
+  function trapTab(event, panel) {
+    const items = $$(focusable, panel).filter((el) => !el.closest("[hidden]") && el.getClientRects().length);
+    if (!items.length) {
+      event.preventDefault();
+      panel.focus();
+      return;
+    }
+    const first = items[0];
+    const last = items[items.length - 1];
+    const active = document.activeElement;
+    if (!panel.contains(active)) {
+      event.preventDefault();
+      first.focus();
+    } else if (event.shiftKey && (active === first || active === panel)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+
+  document.addEventListener("keydown", (event) => {
+    const overlay = top();
+    if (!overlay) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      close(overlay);
+    } else if (event.key === "Tab") {
+      trapTab(event, panelOf(overlay));
+    }
+  });
+
+  return { open, close, isOpen, top, count };
+})();
+
+function setupDialogClicks() {
+  document.addEventListener("click", (event) => {
+    const dismiss = event.target.closest("[data-dialog-dismiss]");
+    if (!dismiss) return;
+    const overlay = dismiss.closest(".overlay");
+    if (overlay) Dialogs.close(overlay);
+  });
+}
+
+/* =========================================================
+   Header: scrolled state, mobile menu, active section
+   ========================================================= */
+function setupHeader() {
+  const header = $("#site-header");
+  const nav = $("#primary-nav");
+  const toggle = $("#menu-toggle");
+  const links = $$("#nav-links a");
+
+  let ticking = false;
+  const updateScrolled = () => {
+    header?.classList.toggle("is-scrolled", window.scrollY > 8);
+    ticking = false;
+  };
+  updateScrolled();
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(updateScrolled);
+    }
+  }, { passive: true });
+
+  const setMenu = (open, { focusToggle = false } = {}) => {
+    nav?.classList.toggle("is-open", open);
+    toggle?.setAttribute("aria-expanded", String(open));
+    toggle?.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    if (!open && focusToggle) toggle?.focus();
+  };
+
+  toggle?.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+  links.forEach((link) => link.addEventListener("click", () => setMenu(false)));
+  window.addEventListener("resize", () => { if (window.innerWidth > 1100) setMenu(false); });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !Dialogs.count() && nav?.classList.contains("is-open")) setMenu(false, { focusToggle: true });
+  });
+  document.addEventListener("click", (event) => {
+    if (nav?.classList.contains("is-open") && !header.contains(event.target)) setMenu(false);
+  });
+
+  // Highlight the link for the section in view.
+  const sections = links.map((link) => $(link.getAttribute("href"))).filter(Boolean);
+  const setActive = (id) => {
+    links.forEach((link) => {
+      const active = id && link.getAttribute("href") === `#${id}`;
+      link.classList.toggle("is-active", Boolean(active));
+      if (active) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    });
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) setActive(entry.target.id);
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  sections.forEach((section) => observer.observe(section));
+
+  // Above the first section nothing is active.
+  const hero = $("#top");
+  if (hero) {
+    new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) setActive(null);
+    }, { rootMargin: "-45% 0px -50% 0px" }).observe(hero);
+  }
+}
+
+/* ---------- Smooth in-page navigation ---------- */
+function smoothScrollTo(targetY, onComplete) {
   const startY = window.scrollY;
   const distance = targetY - startY;
 
-  if (reducedMotion || Math.abs(distance) < 2) {
+  if (reducedMotion() || Math.abs(distance) < 2) {
     window.scrollTo(0, targetY);
     onComplete?.();
     return;
   }
 
-  const duration = Math.min(980, Math.max(560, Math.abs(distance) * 0.42));
-  const startTime = performance.now();
-  const easeInOutCubic = (progress) => progress < 0.5
-    ? 4 * progress * progress * progress
-    : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-
+  const duration = Math.min(980, Math.max(520, Math.abs(distance) * 0.4));
+  const start = performance.now();
   const step = (now) => {
-    const progress = Math.min((now - startTime) / duration, 1);
+    const progress = Math.min((now - start) / duration, 1);
     window.scrollTo(0, startY + distance * easeInOutCubic(progress));
-
     if (progress < 1) requestAnimationFrame(step);
     else onComplete?.();
   };
-
   requestAnimationFrame(step);
 }
 
-document.addEventListener("DOMContentLoaded", () => {
-  const header = document.getElementById("site-header");
-  const menuToggle = document.getElementById("menu-toggle");
-  const navLinks = document.getElementById("nav-links");
-  const navAnchors = navLinks ? [...navLinks.querySelectorAll("a")] : [];
-  const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+function scrollToSection(hash) {
+  const target = hash === "#top" ? $("#top") : $(hash);
+  if (!target) return;
+  const header = $("#site-header");
+  const offset = hash === "#top" ? 0 : (header?.offsetHeight || 72) + 16;
+  const destination = hash === "#top" ? 0 : Math.max(0, target.getBoundingClientRect().top + window.scrollY - offset);
 
-  const updateHeader = () => header?.classList.toggle("scrolled", window.scrollY > 20);
-  updateHeader();
-  window.addEventListener("scroll", updateHeader, { passive: true });
-
-  const closeMenu = () => {
-    navLinks?.classList.remove("open");
-    menuToggle?.classList.remove("active");
-    menuToggle?.setAttribute("aria-expanded", "false");
-    menuToggle?.setAttribute("aria-label", "Open navigation");
-  };
-
-  menuToggle?.addEventListener("click", () => {
-    const open = !navLinks?.classList.contains("open");
-    navLinks?.classList.toggle("open", open);
-    menuToggle.classList.toggle("active", open);
-    menuToggle.setAttribute("aria-expanded", String(open));
-    menuToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+  smoothScrollTo(destination, () => {
+    history.pushState(null, "", hash);
+    if (!target.hasAttribute("tabindex")) {
+      target.setAttribute("tabindex", "-1");
+      target.addEventListener("blur", () => target.removeAttribute("tabindex"), { once: true });
+    }
+    target.focus({ preventScroll: true });
   });
+}
 
-  navAnchors.forEach((link) => link.addEventListener("click", closeMenu));
-  window.addEventListener("resize", () => {
-    if (window.innerWidth > 1100) closeMenu();
-  });
-
-  const allSections = [...document.querySelectorAll("main section")];
-  const observedSections = allSections.filter((section) => section.id);
-
-  allSections.forEach((section) => {
-    section.classList.add("section-transition");
-    [...section.querySelectorAll(".reveal")]
-      .forEach((element, index) => {
-        element.style.setProperty("--reveal-delay", `${Math.min(index * 85, 340)}ms`);
-      });
-  });
-
-  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+function setupAnchorLinks() {
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
     const hash = link.getAttribute("href");
-    if (!hash || hash === "#") return;
-
-    link.addEventListener("click", (event) => {
-      const target = document.querySelector(hash);
-      if (!target) return;
-      event.preventDefault();
-
-      const headerOffset = (header?.offsetHeight || 78) + 14;
-      const destination = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerOffset);
-
-      smoothScrollTo(destination, motionQuery.matches, () => {
-        history.pushState(null, "", hash);
-        target.setAttribute("tabindex", "-1");
-        target.focus({ preventScroll: true });
-        target.addEventListener("blur", () => target.removeAttribute("tabindex"), { once: true });
-      });
-    });
+    if (!hash || hash === "#" || !$(hash)) return;
+    event.preventDefault();
+    scrollToSection(hash);
   });
-
-  const sectionObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      entry.target.classList.toggle("section-in-view", entry.isIntersecting);
-      if (entry.isIntersecting && entry.target.id) {
-        navAnchors.forEach((link) => {
-          const active = link.getAttribute("href") === `#${entry.target.id}`;
-          link.classList.toggle("active", active);
-          if (active) link.setAttribute("aria-current", "page");
-          else link.removeAttribute("aria-current");
-        });
-      }
-    });
-  }, { rootMargin: "-28% 0px -62%", threshold: 0.01 });
-  allSections.forEach((section) => sectionObserver.observe(section));
-
-  const revealObserver = new IntersectionObserver((entries, observer) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    });
-  }, { threshold: 0.1, rootMargin: "0px 0px -8%" });
-  document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
-
-  const projectGrid = document.getElementById("projects-grid");
-  const projectToggle = document.getElementById("toggle-projects");
-  projectToggle?.addEventListener("click", () => {
-    const showAll = !projectGrid?.classList.contains("show-all");
-    projectGrid?.classList.toggle("show-all", showAll);
-    projectToggle.setAttribute("aria-expanded", String(showAll));
-    projectToggle.innerHTML = showAll
-      ? 'Show fewer projects <i class="fas fa-minus"></i>'
-      : 'View all projects <i class="fas fa-plus"></i>';
-    if (!showAll) document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
-  });
-
-  setupProjectShowcase(projectGrid, projectToggle);
-
-  setupPremiumHero();
-  setupAboutImpact();
-  setupSkillsExplorer();
-  setupCertificateFilters();
-  renderLinkedInPosts();
-  setupLinkedInSlider();
-  setupModals();
-  setupContactForm();
-
-  const year = document.getElementById("current-year");
-  if (year) year.textContent = String(new Date().getFullYear());
-});
-
-function setupProjectShowcase(projectGrid, projectToggle) {
-  if (!projectGrid) return;
-
-  const cards = [...projectGrid.querySelectorAll(".project-card")];
-  const filters = [...document.querySelectorAll(".project-filter")];
-  const resultCount = document.getElementById("project-result-count");
-  const modal = document.getElementById("project-case-study-modal");
-  const panel = document.getElementById("project-case-study");
-  const panelTitle = document.getElementById("case-study-title");
-  const panelProblem = document.getElementById("case-study-problem");
-  const panelContribution = document.getElementById("case-study-contribution");
-  const panelOutcome = document.getElementById("case-study-outcome");
-  const panelPipeline = document.getElementById("case-study-pipeline");
-  const panelClose = document.getElementById("case-study-close");
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let activeFilter = "all";
-  let activeProject = null;
-  let closeTimer = null;
-  let lastCaseStudyTrigger = null;
-
-  const updateCount = () => {
-    const visibleCards = cards.filter((card) => {
-      if (card.hidden) return false;
-      if (activeFilter !== "all") return true;
-      return projectGrid.classList.contains("show-all") || !card.classList.contains("project-extra");
-    });
-
-    if (resultCount) {
-      const label = activeFilter === "all" && !projectGrid.classList.contains("show-all") ? "featured projects" : "projects";
-      resultCount.textContent = `Showing ${visibleCards.length} ${label}`;
-    }
-  };
-
-  const closeCaseStudy = (immediate = false, returnFocus = true) => {
-    if (!modal || modal.hidden) return;
-    if (closeTimer) window.clearTimeout(closeTimer);
-    modal.classList.remove("is-open");
-    document.body.classList.remove("case-study-modal-open");
-    cards.forEach((card) => card.classList.remove("case-study-active"));
-    cards.forEach((card) => card.querySelector(".project-case-toggle")?.setAttribute("aria-expanded", "false"));
-    activeProject = null;
-
-    const finishClose = () => {
-      modal.hidden = true;
-      if (returnFocus && lastCaseStudyTrigger?.isConnected && !lastCaseStudyTrigger.closest("[hidden]")) {
-        lastCaseStudyTrigger.focus({ preventScroll: true });
-      }
-      lastCaseStudyTrigger = null;
-    };
-
-    if (immediate || reducedMotion) finishClose();
-    else closeTimer = window.setTimeout(finishClose, 300);
-  };
-
-  const openCaseStudy = (card, trigger) => {
-    if (!modal || !panel || !panelTitle || !panelProblem || !panelContribution || !panelOutcome || !panelPipeline) return;
-    const projectId = card.dataset.project;
-    const study = projectCaseStudies[projectId];
-    if (!study) return;
-
-    if (activeProject === projectId && !modal.hidden) {
-      closeCaseStudy();
-      return;
-    }
-
-    if (closeTimer) window.clearTimeout(closeTimer);
-    activeProject = projectId;
-    lastCaseStudyTrigger = trigger || null;
-    panel.style.setProperty("--case-accent", study.accent);
-    panel.style.setProperty("--case-accent-rgb", study.accentRgb);
-    panelTitle.textContent = card.querySelector("h3")?.textContent || "Project case study";
-    panelProblem.textContent = study.problem;
-    panelContribution.textContent = study.contribution;
-    panelOutcome.textContent = study.outcome;
-    panelPipeline.replaceChildren(...study.pipeline.map((step) => {
-      const item = document.createElement("span");
-      item.className = "pipeline-step";
-      item.textContent = step;
-      return item;
-    }));
-
-    cards.forEach((item) => {
-      const isActive = item === card;
-      item.classList.toggle("case-study-active", isActive);
-      item.querySelector(".project-case-toggle")?.setAttribute("aria-expanded", String(isActive));
-    });
-
-    modal.hidden = false;
-    document.body.classList.add("case-study-modal-open");
-    requestAnimationFrame(() => modal.classList.add("is-open"));
-    window.setTimeout(() => panel.focus({ preventScroll: true }), reducedMotion ? 0 : 120);
-  };
-
-  cards.forEach((card) => {
-    const media = card.querySelector(".project-media");
-    const links = card.querySelector(".project-links");
-    const study = projectCaseStudies[card.dataset.project];
-
-    if (media && !media.querySelector(".project-media-meta")) {
-      const metadata = document.createElement("div");
-      metadata.className = "project-media-meta";
-      metadata.innerHTML = `<span>${card.dataset.index || ""}</span><span>${card.dataset.domain || "Engineering"}</span>`;
-      media.append(metadata);
-    }
-
-    if (media && study && !media.querySelector(".project-flow-preview")) {
-      const flow = document.createElement("div");
-      flow.className = "project-flow-preview";
-      study.pipeline.slice(0, 4).forEach((step) => {
-        const item = document.createElement("span");
-        item.textContent = step;
-        flow.append(item);
-      });
-      media.append(flow);
-    }
-
-    if (links && !links.querySelector(".project-case-toggle")) {
-      const button = document.createElement("button");
-      button.className = "project-case-toggle";
-      button.type = "button";
-      button.setAttribute("aria-expanded", "false");
-      button.setAttribute("aria-controls", "project-case-study-modal");
-      button.innerHTML = '<i class="fas fa-layer-group"></i> Case study';
-      button.addEventListener("click", () => openCaseStudy(card, button));
-      links.append(button);
-    }
-
-    if (!reducedMotion) {
-      card.addEventListener("pointermove", (event) => {
-        const bounds = card.getBoundingClientRect();
-        card.style.setProperty("--spotlight-x", `${event.clientX - bounds.left}px`);
-        card.style.setProperty("--spotlight-y", `${event.clientY - bounds.top}px`);
-      });
-      card.addEventListener("pointerleave", () => {
-        card.style.setProperty("--spotlight-x", "50%");
-        card.style.setProperty("--spotlight-y", "40%");
-      });
-    }
-  });
-
-  filters.forEach((filter) => {
-    filter.addEventListener("click", () => {
-      activeFilter = filter.dataset.filter || "all";
-      filters.forEach((item) => {
-        const active = item === filter;
-        item.classList.toggle("active", active);
-        item.setAttribute("aria-pressed", String(active));
-      });
-
-      closeCaseStudy(true, false);
-      const filtering = activeFilter !== "all";
-      projectGrid.classList.toggle("filtering", filtering);
-      if (projectToggle) projectToggle.hidden = filtering;
-
-      cards.forEach((card) => {
-        const categories = (card.dataset.category || "").split(/\s+/);
-        const matches = !filtering || categories.includes(activeFilter);
-        card.hidden = !matches;
-        if (matches && filtering && !reducedMotion) {
-          card.animate(
-            [
-              { opacity: 0, transform: "translateY(14px) scale(0.985)" },
-              { opacity: 1, transform: "translateY(0) scale(1)" }
-            ],
-            { duration: 420, easing: "cubic-bezier(0.2, 0.75, 0.25, 1)" }
-          );
-        }
-      });
-
-      updateCount();
-    });
-  });
-
-  panelClose?.addEventListener("click", () => closeCaseStudy());
-  modal?.querySelector("[data-case-study-dismiss]")?.addEventListener("click", () => closeCaseStudy());
-  document.addEventListener("keydown", (event) => {
-    if (!modal || modal.hidden) return;
-    if (event.key === "Escape") {
-      event.preventDefault();
-      closeCaseStudy();
-      return;
-    }
-
-    if (event.key === "Tab") {
-      const focusable = [...panel.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])')];
-      if (!focusable.length) {
-        event.preventDefault();
-        panel.focus();
-        return;
-      }
-
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && (document.activeElement === first || document.activeElement === panel)) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      } else if (!panel.contains(document.activeElement)) {
-        event.preventDefault();
-        first.focus();
-      }
-    }
-  });
-  projectToggle?.addEventListener("click", () => requestAnimationFrame(() => {
-    const activeCard = activeProject ? projectGrid.querySelector(`[data-project="${activeProject}"]`) : null;
-    if (!projectGrid.classList.contains("show-all") && activeCard?.classList.contains("project-extra")) closeCaseStudy(true, false);
-    updateCount();
-  }));
-  updateCount();
 }
 
-function setupPremiumHero() {
-  const hero = document.getElementById("home");
-  const visual = document.getElementById("hero-visual");
-  const specialty = document.getElementById("hero-rotating-specialty");
-  const roleLine = specialty?.closest(".hero-role-line");
-  if (!hero || !visual || !specialty || !roleLine) return;
-
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const specialties = [
-    "Autonomous agentic AI systems",
-    "Enterprise hybrid RAG pipelines",
-    "Low-latency production ML",
-    "Multi-cloud AI platforms"
-  ];
-
-  if (!reducedMotion) {
-    let specialtyIndex = 0;
-    window.setInterval(() => {
-      roleLine.classList.add("is-changing");
-      window.setTimeout(() => {
-        specialtyIndex = (specialtyIndex + 1) % specialties.length;
-        specialty.textContent = specialties[specialtyIndex];
-      }, 140);
-      window.setTimeout(() => roleLine.classList.remove("is-changing"), 310);
-    }, 2800);
-
-    hero.addEventListener("pointermove", (event) => {
-      const heroBounds = hero.getBoundingClientRect();
-      hero.style.setProperty("--hero-x", `${event.clientX - heroBounds.left}px`);
-      hero.style.setProperty("--hero-y", `${event.clientY - heroBounds.top}px`);
-
-      const visualBounds = visual.getBoundingClientRect();
-      const x = (event.clientX - visualBounds.left) / visualBounds.width - 0.5;
-      const y = (event.clientY - visualBounds.top) / visualBounds.height - 0.5;
-      visual.style.setProperty("--visual-rx", `${(-y * 5).toFixed(2)}deg`);
-      visual.style.setProperty("--visual-ry", `${(x * 6).toFixed(2)}deg`);
-    });
-
-    hero.addEventListener("pointerleave", () => {
-      visual.style.setProperty("--visual-rx", "0deg");
-      visual.style.setProperty("--visual-ry", "0deg");
-    });
-  }
-}
-
-function setupAboutImpact() {
-  const section = document.querySelector(".about-impact");
-  const counters = section ? [...section.querySelectorAll("[data-count]")] : [];
-  if (!section || !counters.length) return;
-
-  const showFinalValues = () => {
-    counters.forEach((counter) => {
-      counter.textContent = `${counter.dataset.count || "0"}${counter.dataset.suffix || ""}`;
-    });
-  };
-
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    showFinalValues();
+/* =========================================================
+   Reveal on scroll (staggered 60ms per batch)
+   ========================================================= */
+function setupReveal() {
+  const items = $$(".reveal");
+  if (reducedMotion() || !("IntersectionObserver" in window)) {
+    items.forEach((el) => el.classList.add("is-visible"));
     return;
   }
 
-  counters.forEach((counter) => {
-    counter.textContent = `0${counter.dataset.suffix || ""}`;
-  });
+  const observer = new IntersectionObserver((entries) => {
+    entries
+      .filter((entry) => entry.isIntersecting)
+      .forEach((entry, index) => {
+        entry.target.style.setProperty("--d", `${Math.min(index * 60, 480)}ms`);
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      });
+  }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+
+  items.forEach((el) => observer.observe(el));
+}
+
+/* Run a rAF loop only while an element is on screen. */
+function whileVisible(element, { onStart, onStop }, options = { threshold: 0.15 }) {
+  let visible = false;
+  const update = () => {
+    const shouldRun = visible && !document.hidden;
+    if (shouldRun) onStart();
+    else onStop();
+  };
+  new IntersectionObserver((entries) => {
+    visible = entries[0].isIntersecting;
+    update();
+  }, options).observe(element);
+  document.addEventListener("visibilitychange", update);
+}
+
+/* =========================================================
+   Hero console: types 8 lines, ~600ms apart, 3s hold, loop
+   ========================================================= */
+function setupConsole() {
+  const consoleEl = $("#agent-console");
+  if (!consoleEl || reducedMotion()) return;
+
+  const lines = $$(".tl", consoleEl);
+  const START = 600;
+  const STEP = 600;
+  const HOLD = 3000;
+  const TOTAL = START + STEP * (lines.length - 1) + HOLD;
+
+  consoleEl.classList.add("is-animating");
+
+  let raf = 0;
+  let origin = 0;
+  let elapsedAtStop = 0;
+  let shown = -1;
+
+  const frame = (now) => {
+    const t = (now - origin) % TOTAL;
+    const count = t < START ? 0 : Math.min(lines.length, Math.floor((t - START) / STEP) + 1);
+    if (count !== shown) {
+      lines.forEach((line, i) => line.classList.toggle("is-typed", i < count));
+      shown = count;
+    }
+    raf = requestAnimationFrame(frame);
+  };
+
+  whileVisible(consoleEl, {
+    onStart: () => {
+      if (raf) return;
+      origin = performance.now() - elapsedAtStop;
+      raf = requestAnimationFrame(frame);
+    },
+    onStop: () => {
+      if (!raf) return;
+      cancelAnimationFrame(raf);
+      raf = 0;
+      elapsedAtStop = (performance.now() - origin) % TOTAL;
+    }
+  }, { threshold: 0 });
+}
+
+/* =========================================================
+   Results: count up once, 2.4s ease-out
+   ========================================================= */
+function setupCounters() {
+  const counters = $$("[data-count]");
+  if (!counters.length || reducedMotion()) return;
+
+  const strip = counters[0].closest(".results") || counters[0];
+  const render = (eased) => {
+    counters.forEach((el) => {
+      el.textContent = `${Math.round(Number(el.dataset.count) * eased)}${el.dataset.suffix || ""}`;
+    });
+  };
+  render(0);
 
   const observer = new IntersectionObserver((entries) => {
     if (!entries.some((entry) => entry.isIntersecting)) return;
     observer.disconnect();
-
+    const duration = 2400;
     const start = performance.now();
-    const duration = 950;
-    const animate = (now) => {
+    const tick = (now) => {
       const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-
-      counters.forEach((counter) => {
-        const target = Number(counter.dataset.count || 0);
-        const suffix = counter.dataset.suffix || "";
-        counter.textContent = `${Math.round(target * eased)}${suffix}`;
-      });
-
-      if (progress < 1) requestAnimationFrame(animate);
-      else showFinalValues();
+      render(easeOutCubic(progress));
+      if (progress < 1) requestAnimationFrame(tick);
     };
-
-    requestAnimationFrame(animate);
-  }, { threshold: 0.35 });
-
-  observer.observe(section);
+    requestAnimationFrame(tick);
+  }, { threshold: 0.4 });
+  observer.observe(strip);
 }
 
-function setupSkillsExplorer() {
-  const skillsMap = document.getElementById("skills-map");
-  const buttons = [...document.querySelectorAll(".skill-node[data-skill]")];
-  const number = document.getElementById("skill-detail-number");
-  const kicker = document.getElementById("skill-detail-kicker");
-  const title = document.getElementById("skill-detail-title");
-  const description = document.getElementById("skill-detail-description");
-  const chipList = document.getElementById("skill-chip-list");
-  const proofList = document.getElementById("skill-proof-list");
-  const signal = document.getElementById("skill-detail-signal");
+/* =========================================================
+   How I deploy: fill line + traveling dot, 5s loop
+   ========================================================= */
+function setupMethodTrack() {
+  const track = $("#method-track");
+  if (!track) return;
+  const steps = $$(".step", track);
+  const vertical = window.matchMedia("(max-width: 860px)");
 
-  if (!skillsMap || !buttons.length || !number || !kicker || !title || !description || !chipList || !proofList || !signal) return;
+  const measure = () => {
+    if (vertical.matches && steps.length > 1) {
+      const length = steps[steps.length - 1].offsetTop - steps[0].offsetTop;
+      track.style.setProperty("--track-len", `${length}px`);
+    } else {
+      track.style.removeProperty("--track-len");
+    }
+  };
+  measure();
+  window.addEventListener("resize", measure);
+  vertical.addEventListener?.("change", measure);
+  if (document.fonts?.ready) document.fonts.ready.then(measure);
 
-  const renderSkill = (key) => {
-    const capability = skillCapabilities[key];
-    if (!capability) return;
-
-    skillsMap.dataset.active = key;
-    buttons.forEach((button) => {
-      const active = button.dataset.skill === key;
-      button.classList.toggle("active", active);
-      button.setAttribute("aria-pressed", String(active));
+  const lightUpTo = (p) => {
+    steps.forEach((step, i) => {
+      step.classList.toggle("is-lit", p >= i / (steps.length - 1) - 0.002);
     });
-
-    number.textContent = capability.number;
-    kicker.innerHTML = `<i class="fas ${escapeHtml(capability.icon)}"></i> ${escapeHtml(capability.kicker)}`;
-    title.textContent = capability.title;
-    description.textContent = capability.description;
-    signal.textContent = capability.signal;
-    chipList.innerHTML = capability.skills.map((skill) => `<span>${escapeHtml(skill)}</span>`).join("");
-    proofList.innerHTML = capability.projects.map((project) => `
-      <a href="${escapeHtml(project.url)}" target="_blank" rel="noopener noreferrer">
-        ${escapeHtml(project.label)} <i class="fas fa-arrow-up-right-from-square"></i>
-      </a>
-    `).join("");
   };
 
-  buttons.forEach((button) => {
-    button.addEventListener("click", () => renderSkill(button.dataset.skill));
-  });
+  if (reducedMotion()) {
+    track.classList.add("is-static");
+    track.style.setProperty("--p", "1");
+    lightUpTo(1);
+    return;
+  }
 
-  skillsMap.addEventListener("pointermove", (event) => {
-    const bounds = skillsMap.getBoundingClientRect();
-    skillsMap.style.setProperty("--skill-x", `${event.clientX - bounds.left}px`);
-    skillsMap.style.setProperty("--skill-y", `${event.clientY - bounds.top}px`);
-  });
+  const LOOP = 5000;
+  const TRAVEL = 4000;
+  let raf = 0;
+  let origin = 0;
+  let elapsedAtStop = 0;
 
-  renderSkill("genai");
+  const frame = (now) => {
+    const t = (now - origin) % LOOP;
+    const p = easeInOutCubic(clamp01(t / TRAVEL));
+    const fade = 1 - clamp01((t - TRAVEL - 300) / 600);
+    track.style.setProperty("--p", p.toFixed(4));
+    track.style.setProperty("--fade", fade.toFixed(3));
+    lightUpTo(fade > 0.05 ? p : -1);
+    raf = requestAnimationFrame(frame);
+  };
+
+  whileVisible(track, {
+    onStart: () => {
+      if (raf) return;
+      origin = performance.now() - elapsedAtStop;
+      raf = requestAnimationFrame(frame);
+    },
+    onStop: () => {
+      if (!raf) return;
+      cancelAnimationFrame(raf);
+      raf = 0;
+      elapsedAtStop = (performance.now() - origin) % LOOP;
+    }
+  });
 }
 
-function setupCertificateFilters() {
-  const buttons = [...document.querySelectorAll(".filter-btn")];
-  const cards = [...document.querySelectorAll(".cert-card")];
+/* =========================================================
+   Stack: auto-playing categories, tabs, marquees
+   ========================================================= */
+function setupStack() {
+  const tabs = $$("#stack-tabs .cat");
+  const panel = $("#stack-panel");
+  const label = $("#stack-label");
+  const title = $("#stack-cat-title");
+  const description = $("#stack-desc");
+  const tagList = $("#stack-tags");
+  const used = $("#stack-used");
+  if (!tabs.length || !panel) return;
 
-  buttons.forEach((button) => {
-    button.addEventListener("click", () => {
-      buttons.forEach((item) => item.classList.remove("active"));
-      button.classList.add("active");
-      const filter = button.dataset.filter;
+  const DURATION = 3600;
+  const total = stackCategories.length;
+  let index = 0;
+  let selected = false;
+  const autoplay = !reducedMotion();
+  let raf = 0;
+  let origin = 0;
+  let elapsedAtStop = 0;
 
-      cards.forEach((card) => {
-        const categories = (card.dataset.category || "").split(/\s+/).filter(Boolean);
-        const hidden = filter !== "all" && !categories.includes(filter);
-        card.classList.toggle("hidden", hidden);
+  const setLabel = () => {
+    const state = selected ? "selected" : autoplay ? "auto-playing · click to explore" : "click to explore";
+    label.textContent = `${pad2(index + 1)} / ${pad2(total)} · ${state}`;
+  };
+
+  const setProgress = (value) => {
+    tabs.forEach((tab, i) => {
+      tab.querySelector(".cat-bar")?.style.setProperty("--prog", i === index ? value.toFixed(4) : "0");
+    });
+  };
+
+  const render = (next, { focus = false, animate = true } = {}) => {
+    index = (next + total) % total;
+    const category = stackCategories[index];
+
+    tabs.forEach((tab, i) => {
+      const active = i === index;
+      tab.classList.toggle("is-active", active);
+      tab.setAttribute("aria-selected", String(active));
+      tab.tabIndex = active ? 0 : -1;
+    });
+
+    panel.setAttribute("aria-labelledby", tabs[index].id);
+    title.textContent = category.title;
+    description.textContent = category.description;
+    used.textContent = category.used;
+    tagList.replaceChildren(...category.tags.map((tag, i) => {
+      const item = document.createElement("li");
+      item.className = animate && !reducedMotion() ? "chip tag-in" : "chip";
+      item.style.setProperty("--d", `${i * 90}ms`);
+      item.textContent = tag;
+      return item;
+    }));
+    setLabel();
+    setProgress(selected ? 1 : 0);
+
+    if (focus) tabs[index].focus();
+    if (window.innerWidth <= 860) {
+      const tab = tabs[index];
+      const strip = tab.parentElement;
+      const left = tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2;
+      strip.scrollTo({ left, behavior: reducedMotion() ? "auto" : "smooth" });
+    }
+  };
+
+  const stop = () => {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+  };
+
+  const select = (i, options) => {
+    selected = true;
+    stop();
+    render(i, options);
+  };
+
+  const frame = (now) => {
+    const progress = (now - origin) / DURATION;
+    if (progress >= 1) {
+      origin = now;
+      render(index + 1);
+      setProgress(0);
+    } else {
+      setProgress(progress);
+    }
+    raf = requestAnimationFrame(frame);
+  };
+
+  tabs.forEach((tab, i) => tab.addEventListener("click", () => select(i)));
+
+  $("#stack-tabs")?.addEventListener("keydown", (event) => {
+    const keys = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+    if (event.key in keys) {
+      event.preventDefault();
+      select(index + keys[event.key], { focus: true });
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      select(0, { focus: true });
+    } else if (event.key === "End") {
+      event.preventDefault();
+      select(total - 1, { focus: true });
+    }
+  });
+
+  render(0, { animate: false });
+
+  if (autoplay) {
+    whileVisible(panel, {
+      onStart: () => {
+        if (raf || selected) return;
+        origin = performance.now() - elapsedAtStop;
+        raf = requestAnimationFrame(frame);
+      },
+      onStop: () => {
+        if (!raf) return;
+        elapsedAtStop = Math.min(performance.now() - origin, DURATION);
+        stop();
+      }
+    });
+  }
+
+  buildMarquees();
+}
+
+function buildMarquees() {
+  const host = $("#stack-marquees");
+  if (!host) return;
+  const allTags = [...new Set(stackCategories.flatMap((category) => category.tags))];
+  const rows = [allTags.filter((_, i) => i % 2 === 0), allTags.filter((_, i) => i % 2 === 1)];
+
+  rows.forEach((tags, rowIndex) => {
+    const row = document.createElement("div");
+    row.className = rowIndex === 1 ? "marquee is-reverse" : "marquee";
+    const track = document.createElement("ul");
+    track.className = "marquee-track";
+    [false, true].forEach((duplicate) => {
+      tags.forEach((tag) => {
+        const item = document.createElement("li");
+        item.className = duplicate ? "chip is-dup" : "chip";
+        item.textContent = tag;
+        track.append(item);
       });
     });
+    row.append(track);
+    host.append(row);
   });
 }
 
-function renderLinkedInPosts() {
-  const container = document.getElementById("linkedin-posts-grid");
-  if (!container) return;
+/* =========================================================
+   Certifications: filter + count + fade-rise
+   ========================================================= */
+function setupCertificates() {
+  const buttons = $$(".filter-btn");
+  const cards = $$("#cert-grid .cert-card");
+  const count = $("#cert-count");
 
-  container.innerHTML = linkedinPosts.map((post, index) => {
-    const number = String(index + 1).padStart(2, "0");
-    const visual = post.thumbnail
-      ? `<img src="${escapeHtml(post.thumbnail)}" alt="Preview for ${escapeHtml(post.title)}" loading="lazy">`
-      : `<div class="linkedin-card-abstract" aria-hidden="true">
-          <span class="linkedin-orbit linkedin-orbit-one"></span>
-          <span class="linkedin-orbit linkedin-orbit-two"></span>
-          <i class="fas ${escapeHtml(post.icon || "fa-sparkles")}"></i>
-          <strong>Dreams<br>to degree.</strong>
-        </div>`;
-
-    return `
-      <article class="linkedin-card${post.featured ? " linkedin-card-featured" : ""}" data-theme="${escapeHtml(post.theme)}">
-        <div class="linkedin-card-visual">
-          ${visual}
-          <span class="linkedin-card-number">${number}</span>
-          <span class="linkedin-card-topic">${escapeHtml(post.category)}</span>
-        </div>
-        <div class="linkedin-card-body">
-          <span class="linkedin-card-meta"><i class="fab fa-linkedin-in"></i> ${escapeHtml(post.date)}</span>
-          <h3>${escapeHtml(post.title)}</h3>
-          <p>${escapeHtml(post.preview)}</p>
-          <a class="text-link" href="${escapeHtml(post.url)}" target="_blank" rel="noopener noreferrer" aria-label="Read ${escapeHtml(post.title)} on LinkedIn">
-            Read on LinkedIn <i class="fas fa-arrow-up-right-from-square"></i>
-          </a>
-        </div>
-      </article>`;
-  }).join("");
-}
-
-function setupLinkedInSlider() {
-  const slider = document.getElementById("linkedin-posts-grid");
-  const previous = document.getElementById("linkedin-prev");
-  const next = document.getElementById("linkedin-next");
-  if (!slider || !previous || !next) return;
-
-  const scrollAmount = () => slider.querySelector(".linkedin-card")?.getBoundingClientRect().width + 16 || 360;
-  const updateButtons = () => {
-    previous.disabled = slider.scrollLeft <= 2;
-    next.disabled = slider.scrollLeft >= slider.scrollWidth - slider.clientWidth - 2;
-  };
-
-  previous.addEventListener("click", () => slider.scrollBy({ left: -scrollAmount(), behavior: "smooth" }));
-  next.addEventListener("click", () => slider.scrollBy({ left: scrollAmount(), behavior: "smooth" }));
-  slider.addEventListener("scroll", updateButtons, { passive: true });
-  window.addEventListener("resize", updateButtons);
-  requestAnimationFrame(updateButtons);
-}
-
-function setupModals() {
-  const pdfModal = document.getElementById("pdfModal");
-  const pdfViewer = document.getElementById("pdfViewer");
-  const certModal = document.getElementById("certModal");
-  const certImage = document.getElementById("certModalImage");
-  const videoModal = document.getElementById("videoModal");
-  const videoPlayer = document.getElementById("videoPlayer");
-
-  const openModal = (modal) => {
-    if (!modal) return;
-    modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.classList.add("modal-open");
-    modal.querySelector(".modal-close")?.focus();
-  };
-
-  const closeModal = (modal) => {
-    if (!modal) return;
-    modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
-    document.body.classList.remove("modal-open");
-  };
-
-  document.querySelectorAll(".open-modal").forEach((button) => {
-    button.addEventListener("click", () => {
-      const file = button.dataset.file;
-      if (!file) return;
-      if (window.innerWidth <= 680) {
-        window.open(file, "_blank", "noopener,noreferrer");
-        return;
+  const apply = (filter) => {
+    let shown = 0;
+    cards.forEach((card) => {
+      const categories = (card.dataset.category || "").split(/\s+/);
+      const match = filter === "all" || categories.includes(filter);
+      card.hidden = !match;
+      card.classList.remove("cert-pop");
+      if (match) {
+        card.classList.add("is-visible");
+        card.style.setProperty("--d", `${Math.min(shown * 50, 400)}ms`);
+        shown += 1;
       }
-      if (pdfViewer) pdfViewer.src = `${file}#toolbar=0&navpanes=0&view=FitH`;
-      openModal(pdfModal);
     });
-  });
+    if (count) count.textContent = String(shown);
 
-  document.querySelectorAll(".cert-preview").forEach((button) => {
-    button.addEventListener("click", () => {
-      const image = button.querySelector("img");
-      if (!image || !certImage) return;
-      certImage.src = image.src;
-      certImage.alt = image.alt;
-      openModal(certModal);
-    });
-  });
-
-  document.querySelectorAll(".open-video-modal").forEach((button) => {
-    button.addEventListener("click", () => {
-      if (!videoPlayer || !button.dataset.video) return;
-      videoPlayer.src = button.dataset.video;
-      videoPlayer.load();
-      openModal(videoModal);
-      videoPlayer.play().catch(() => {});
-    });
-  });
-
-  const closePdf = () => {
-    closeModal(pdfModal);
-    if (pdfViewer) pdfViewer.src = "";
+    if (!reducedMotion()) {
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        cards.forEach((card) => { if (!card.hidden) card.classList.add("cert-pop"); });
+      }));
+    }
   };
-  const closeCert = () => {
-    closeModal(certModal);
-    if (certImage) certImage.src = "";
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      buttons.forEach((item) => {
+        const active = item === button;
+        item.classList.toggle("is-active", active);
+        item.setAttribute("aria-pressed", String(active));
+      });
+      apply(button.dataset.filter || "all");
+    });
+  });
+}
+
+/* =========================================================
+   PDF / certificate / video pop-ups and case studies
+   ========================================================= */
+function setupMediaTriggers() {
+  const pdfModal = $("#pdfModal");
+  const pdfViewer = $("#pdfViewer");
+  const certModal = $("#certModal");
+  const certImage = $("#certModalImage");
+  const videoModal = $("#videoModal");
+  const videoPlayer = $("#videoPlayer");
+
+  const openPdf = (file, trigger) => {
+    if (!file) return;
+    if (window.innerWidth <= 680) {
+      window.open(file, "_blank", "noopener,noreferrer");
+      return;
+    }
+    if (pdfViewer) pdfViewer.src = `${file}#toolbar=0&navpanes=0&view=FitH`;
+    Dialogs.open(pdfModal, {
+      trigger,
+      onClose: () => { if (pdfViewer) pdfViewer.src = "about:blank"; }
+    });
   };
-  const closeVideo = () => {
-    closeModal(videoModal);
-    if (!videoPlayer) return;
-    videoPlayer.pause();
-    videoPlayer.removeAttribute("src");
+
+  const openCert = (src, alt, trigger) => {
+    if (!src || !certImage) return;
+    certImage.src = src;
+    certImage.alt = alt || "Certificate preview";
+    Dialogs.open(certModal, {
+      trigger,
+      onClose: () => { certImage.removeAttribute("src"); }
+    });
+  };
+
+  const openVideo = (src, trigger) => {
+    if (!src || !videoPlayer) return;
+    videoPlayer.src = src;
     videoPlayer.load();
+    Dialogs.open(videoModal, {
+      trigger,
+      onClose: () => {
+        videoPlayer.pause();
+        videoPlayer.removeAttribute("src");
+        videoPlayer.load();
+      }
+    });
+    videoPlayer.play().catch(() => {});
   };
 
-  document.querySelector(".close-pdf")?.addEventListener("click", closePdf);
-  document.querySelector(".close-cert")?.addEventListener("click", closeCert);
-  document.querySelector(".close-video")?.addEventListener("click", closeVideo);
+  document.addEventListener("click", (event) => {
+    const trigger = event.target.closest("[data-pdf], [data-video], [data-cert], [data-case-study], [data-open]");
+    if (!trigger) return;
 
-  [[pdfModal, closePdf], [certModal, closeCert], [videoModal, closeVideo]].forEach(([modal, close]) => {
-    modal?.addEventListener("click", (event) => {
-      if (event.target === modal) close();
-    });
+    if (trigger.dataset.pdf) openPdf(trigger.dataset.pdf, trigger);
+    else if (trigger.dataset.video) openVideo(trigger.dataset.video, trigger);
+    else if (trigger.dataset.cert) openCert(trigger.dataset.cert, trigger.dataset.certAlt, trigger);
+    else if (trigger.dataset.caseStudy) openCaseStudy(trigger.dataset.caseStudy, trigger);
+    else if (trigger.dataset.open === "cmdk") openCommandMenu(trigger);
+    else if (trigger.dataset.open === "ask") openAskResume(trigger);
   });
+}
+
+function buildProjectLink(link) {
+  const isButton = link.type === "pdf" || link.type === "video";
+  const el = document.createElement(isButton ? "button" : "a");
+  el.className = "link-pill";
+
+  const icons = { github: "fab fa-github", live: "fas fa-arrow-up-right-from-square", pdf: "far fa-file-pdf", video: "fas fa-play" };
+  const icon = document.createElement("i");
+  icon.className = icons[link.type] || "fas fa-link";
+  icon.setAttribute("aria-hidden", "true");
+
+  const defaultLabels = { github: "GitHub", live: "Live" };
+  const text = document.createTextNode(link.label || defaultLabels[link.type] || "Open");
+  el.append(icon, text);
+
+  if (isButton) {
+    el.type = "button";
+    if (link.type === "pdf") el.dataset.pdf = link.file;
+    else el.dataset.video = link.file;
+  } else {
+    el.href = link.href;
+    el.target = "_blank";
+    el.rel = "noopener noreferrer";
+    const arrow = document.createElement("span");
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.textContent = " ↗";
+    el.append(arrow);
+  }
+  return el;
+}
+
+function openCaseStudy(id, trigger) {
+  const study = projectCaseStudies[id];
+  const meta = projectMeta[id];
+  const modal = $("#project-case-study-modal");
+  if (!study || !meta || !modal) return;
+
+  $("#case-study-label").textContent = `Engineering case study · ${meta.label}`;
+  $("#case-study-title").textContent = meta.title;
+  $("#case-study-problem").textContent = study.problem;
+  $("#case-study-contribution").textContent = study.contribution;
+  $("#case-study-outcome").textContent = study.outcome;
+
+  const image = $("#case-study-image");
+  const media = image?.parentElement;
+  if (image && meta.image) {
+    image.src = meta.image;
+    image.alt = meta.alt || meta.title;
+    media.hidden = false;
+  } else if (media) {
+    media.hidden = true;
+  }
+
+  $("#case-study-pipeline").replaceChildren(...study.pipeline.map((step) => {
+    const item = document.createElement("span");
+    item.className = "pipeline-step";
+    item.textContent = step;
+    return item;
+  }));
+
+  $("#case-study-links").replaceChildren(...meta.links.map(buildProjectLink));
+
+  const panel = $("#project-case-study");
+  panel.scrollTop = 0;
+  Dialogs.open(modal, { trigger, focus: panel });
+}
+
+/* =========================================================
+   Command menu (⌘K / Ctrl+K)
+   ========================================================= */
+let openCommandMenu = () => {};
+
+function setupCommandMenu() {
+  const overlay = $("#cmdk");
+  const input = $("#cmdk-input");
+  const list = $("#cmdk-list");
+  if (!overlay || !input || !list) return;
+
+  const goTo = (hash) => () => scrollToSection(hash);
+  const commands = [
+    { group: "Go to", label: "Method", hint: "01", keywords: "how i deploy process", run: goTo("#method"), keepFocus: true },
+    { group: "Go to", label: "Deployments", hint: "02", keywords: "experience mckinsey hexaware jobs", run: goTo("#deployments"), keepFocus: true },
+    { group: "Go to", label: "Work", hint: "03", keywords: "projects case studies", run: goTo("#work"), keepFocus: true },
+    { group: "Go to", label: "Stack", hint: "04", keywords: "skills tools", run: goTo("#stack"), keepFocus: true },
+    { group: "Go to", label: "Credentials", hint: "05", keywords: "education certifications publication", run: goTo("#credentials"), keepFocus: true },
+    { group: "Go to", label: "Contact", hint: "06", keywords: "email message form", run: goTo("#contact"), keepFocus: true },
+    { group: "Actions", label: "Copy email", hint: EMAIL, keywords: "mail address clipboard", run: copyEmail },
+    { group: "Actions", label: "Download résumé", hint: "PDF", keywords: "resume cv pdf", run: downloadResume },
+    { group: "Links", label: "Open GitHub", hint: "github.com", keywords: "code repositories", run: () => window.open(PROFILE_LINKS.github, "_blank", "noopener,noreferrer") },
+    { group: "Links", label: "Open LinkedIn", hint: "linkedin.com", keywords: "profile social", run: () => window.open(PROFILE_LINKS.linkedin, "_blank", "noopener,noreferrer") }
+  ];
+
+  const normalize = (value) => value.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+  let visible = commands;
+  let active = 0;
+
+  const render = () => {
+    const query = normalize(input.value);
+    visible = commands.filter((cmd) => !query || normalize(`${cmd.group} ${cmd.label} ${cmd.keywords} ${cmd.hint}`).includes(query));
+    active = Math.min(active, Math.max(visible.length - 1, 0));
+
+    const nodes = [];
+    let lastGroup = "";
+    visible.forEach((cmd, i) => {
+      if (cmd.group !== lastGroup) {
+        const heading = document.createElement("li");
+        heading.className = "cmdk-group";
+        heading.setAttribute("role", "presentation");
+        heading.textContent = cmd.group;
+        nodes.push(heading);
+        lastGroup = cmd.group;
+      }
+      const option = document.createElement("li");
+      option.className = "cmdk-option";
+      option.id = `cmdk-opt-${i}`;
+      option.setAttribute("role", "option");
+      option.setAttribute("aria-selected", String(i === active));
+      option.dataset.index = String(i);
+
+      const label = document.createElement("span");
+      label.className = "cmdk-label";
+      label.textContent = cmd.label;
+      const hint = document.createElement("span");
+      hint.className = "cmdk-hint";
+      hint.textContent = cmd.hint;
+      option.append(label, hint);
+      nodes.push(option);
+    });
+
+    if (!visible.length) {
+      const empty = document.createElement("li");
+      empty.className = "cmdk-empty";
+      empty.setAttribute("role", "presentation");
+      empty.textContent = "No matching commands.";
+      nodes.push(empty);
+    }
+
+    list.replaceChildren(...nodes);
+    syncActive();
+  };
+
+  const syncActive = () => {
+    $$(".cmdk-option", list).forEach((option) => {
+      option.setAttribute("aria-selected", String(Number(option.dataset.index) === active));
+    });
+    const current = $(`#cmdk-opt-${active}`, list);
+    if (current) {
+      input.setAttribute("aria-activedescendant", current.id);
+      current.scrollIntoView({ block: "nearest" });
+    } else {
+      input.removeAttribute("aria-activedescendant");
+    }
+  };
+
+  const run = (cmd) => {
+    if (!cmd) return;
+    Dialogs.close(overlay, { returnFocus: !cmd.keepFocus });
+    cmd.run();
+  };
+
+  input.addEventListener("input", () => { active = 0; render(); });
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (!visible.length) return;
+      const step = event.key === "ArrowDown" ? 1 : -1;
+      active = (active + step + visible.length) % visible.length;
+      syncActive();
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      run(visible[active]);
+    }
+  });
+
+  list.addEventListener("click", (event) => {
+    const option = event.target.closest(".cmdk-option");
+    if (option) run(visible[Number(option.dataset.index)]);
+  });
+  list.addEventListener("mousemove", (event) => {
+    const option = event.target.closest(".cmdk-option");
+    if (!option) return;
+    const index = Number(option.dataset.index);
+    if (index !== active) {
+      active = index;
+      syncActive();
+    }
+  });
+
+  openCommandMenu = (trigger = document.activeElement) => {
+    input.value = "";
+    active = 0;
+    render();
+    Dialogs.open(overlay, { trigger, focus: input });
+  };
 
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
-    if (pdfModal?.classList.contains("open")) closePdf();
-    if (certModal?.classList.contains("open")) closeCert();
-    if (videoModal?.classList.contains("open")) closeVideo();
+    if ((event.metaKey || event.ctrlKey) && !event.altKey && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      if (Dialogs.isOpen(overlay)) Dialogs.close(overlay);
+      else if (!Dialogs.count()) openCommandMenu();
+    }
   });
 }
 
+async function copyEmail() {
+  let copied = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(EMAIL);
+      copied = true;
+    }
+  } catch (error) {
+    copied = false;
+  }
+
+  if (!copied) {
+    const field = document.createElement("textarea");
+    field.value = EMAIL;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    document.body.append(field);
+    field.select();
+    try { copied = document.execCommand("copy"); } catch (error) { copied = false; }
+    field.remove();
+  }
+
+  showToast(copied ? "Copied" : `Copy failed · ${EMAIL}`);
+}
+
+function downloadResume() {
+  const link = document.createElement("a");
+  link.href = RESUME_PDF;
+  link.download = "";
+  document.body.append(link);
+  link.click();
+  link.remove();
+}
+
+let toastTimer = 0;
+function showToast(message) {
+  const toast = $("#toast");
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add("is-shown");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("is-shown"), 1800);
+}
+
+/* =========================================================
+   Ask my résumé
+   ========================================================= */
+let openAskResume = () => {};
+
+function setupAskResume() {
+  const overlay = $("#ask");
+  const log = $("#ask-log");
+  const form = $("#ask-form");
+  const input = $("#ask-input");
+  const live = $("#ask-live");
+  if (!overlay || !log || !form || !input) return;
+
+  let typing = null;
+
+  const normalize = (value) => value.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+
+  const match = (question) => {
+    const q = normalize(question);
+    let best = null;
+    let bestScore = 0;
+    askAnswers.forEach((entry) => {
+      const score = entry.keywords.reduce((sum, keyword) => {
+        const needle = normalize(keyword);
+        if (needle.length <= 3) return sum + (new RegExp(`\\b${needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(q) ? 1 : 0);
+        return sum + (q.includes(needle) ? 1 : 0);
+      }, 0);
+      if (score > bestScore) {
+        best = entry;
+        bestScore = score;
+      }
+    });
+    return best || askFallback;
+  };
+
+  const scrollLog = () => { log.scrollTop = log.scrollHeight; };
+
+  const finishTyping = () => {
+    if (!typing) return;
+    cancelAnimationFrame(typing.raf);
+    typing.done();
+    typing = null;
+  };
+
+  const ask = (question, forcedId) => {
+    const text = question.trim();
+    if (!text) return;
+    finishTyping();
+
+    const entry = (forcedId && askAnswers.find((item) => item.id === forcedId)) || match(text);
+
+    const q = document.createElement("p");
+    q.className = "ask-q";
+    q.textContent = text;
+
+    const a = document.createElement("p");
+    a.className = "ask-a";
+    a.setAttribute("aria-hidden", "true");
+
+    const src = document.createElement("p");
+    src.className = "ask-src";
+    src.textContent = `source: ${entry.source}`;
+    src.hidden = true;
+
+    log.append(q, a, src);
+    if (live) live.textContent = `${entry.answer} Source: ${entry.source}.`;
+
+    const done = () => {
+      a.textContent = entry.answer;
+      a.removeAttribute("aria-hidden");
+      src.hidden = false;
+      scrollLog();
+    };
+
+    if (reducedMotion()) {
+      done();
+      return;
+    }
+
+    const caret = document.createElement("span");
+    caret.className = "ask-caret";
+    const textNode = document.createTextNode("");
+    a.append(textNode, caret);
+
+    const CHAR_MS = 14;
+    const start = performance.now();
+    let shown = 0;
+    const tick = (now) => {
+      const n = Math.min(entry.answer.length, Math.floor((now - start) / CHAR_MS));
+      if (n !== shown) {
+        shown = n;
+        textNode.data = entry.answer.slice(0, n);
+        scrollLog();
+      }
+      if (n < entry.answer.length) {
+        typing.raf = requestAnimationFrame(tick);
+      } else {
+        typing = null;
+        done();
+      }
+    };
+    typing = { raf: requestAnimationFrame(tick), done };
+    scrollLog();
+  };
+
+  $$("[data-ask]", overlay).forEach((chip) => {
+    chip.addEventListener("click", () => ask(chip.textContent || "", chip.dataset.ask));
+  });
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    ask(input.value);
+    input.value = "";
+  });
+
+  openAskResume = (trigger = document.activeElement) => {
+    Dialogs.open(overlay, { trigger, focus: input, onClose: finishTyping });
+  };
+}
+
+/* =========================================================
+   Pointer glow on cards + magnetic buttons (desktop only)
+   ========================================================= */
+function setupPointerEffects() {
+  if (!finePointer.matches || reducedMotion()) return;
+
+  let pendingCard = null;
+  let pendingEvent = null;
+  let queued = false;
+
+  document.addEventListener("pointermove", (event) => {
+    const card = event.target.closest?.(".card");
+    if (!card) return;
+    pendingCard = card;
+    pendingEvent = event;
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      const bounds = pendingCard.getBoundingClientRect();
+      pendingCard.style.setProperty("--mx", `${pendingEvent.clientX - bounds.left}px`);
+      pendingCard.style.setProperty("--my", `${pendingEvent.clientY - bounds.top}px`);
+    });
+  }, { passive: true });
+
+  $$(".btn, .link-pill, .icon-link").forEach((button) => {
+    let raf = 0;
+    button.addEventListener("pointermove", (event) => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        const bounds = button.getBoundingClientRect();
+        const dx = (event.clientX - (bounds.left + bounds.width / 2)) / (bounds.width / 2);
+        const dy = (event.clientY - (bounds.top + bounds.height / 2)) / (bounds.height / 2);
+        button.style.transform = `translate(${(dx * 5).toFixed(2)}px, ${(dy * 4).toFixed(2)}px)`;
+      });
+    });
+    button.addEventListener("pointerleave", () => {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0;
+      button.style.transform = "";
+    });
+  });
+}
+
+/* =========================================================
+   Contact form (EmailJS, unchanged keys and IDs)
+   ========================================================= */
 function setupContactForm() {
-  const form = document.getElementById("contact-form");
-  const status = document.getElementById("form-status");
+  const form = $("#contact-form");
+  const status = $("#form-status");
   if (!form || !status) return;
 
   if (window.emailjs) window.emailjs.init("3VUrI-ZOiQMtlfBpi");
@@ -901,30 +1461,21 @@ function setupContactForm() {
 
     if (!window.emailjs) {
       status.classList.add("error");
-      status.textContent = "The message service is unavailable. Please email me at shahistatamkeen76@gmail.com.";
+      status.textContent = `The message service is unavailable. Please email me at ${EMAIL}.`;
       submit?.removeAttribute("disabled");
       return;
     }
 
     try {
       await window.emailjs.sendForm("service_cqe16o7", "template_2rytli9", form);
-      status.textContent = "Thank you—your message was sent successfully.";
+      status.textContent = "Thank you, your message was sent successfully.";
       form.reset();
     } catch (error) {
       console.error("EmailJS error:", error);
       status.classList.add("error");
-      status.textContent = "The message could not be sent. Please email me at shahistatamkeen76@gmail.com.";
+      status.textContent = `The message could not be sent. Please email me at ${EMAIL}.`;
     } finally {
       submit?.removeAttribute("disabled");
     }
   });
-}
-
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
 }
